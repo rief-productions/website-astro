@@ -1,0 +1,92 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Button } from "@/components/starwind/button";
+import {
+  aiAgentServicePath,
+  founder,
+  mailto,
+  organizationId,
+  site,
+} from "@/lib/site";
+
+const title = "AI Agent and MCP Integration";
+const description =
+  "Rief Productions helps U.S. product and platform teams connect AI assistants to APIs, databases, and internal tools with scoped access, review steps, and observable workflows.";
+const url = new URL(aiAgentServicePath, site.url).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${url}#service`,
+  name: title,
+  description,
+  url,
+  provider: { "@id": organizationId },
+  areaServed: { "@type": "Country", name: site.location },
+};
+
+const scope = [
+  {
+    title: "Connect existing systems",
+    body: "Give assistants typed tools for APIs, databases, document stores, or logs. Define what each tool can access and how much data it can return.",
+  },
+  {
+    title: "Build a workflow around one task",
+    body: "Start with a support triage, research, or internal operations workflow. Add retrieval, tool calls, and a human approval step where an action needs review.",
+  },
+  {
+    title: "Make the workflow operable",
+    body: "Set timeouts and cost limits, check outcomes against representative examples, and leave the team with traces, deployment instructions, and a way to diagnose failures.",
+  },
+];
+---
+
+<Layout title={`${title} Consulting | Rief Productions`} {description} {structuredData}>
+  <section class="border-b border-border">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+      <a class="text-sm font-medium text-accent-text hover:underline" href="/services/">
+        All consulting services
+      </a>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight md:text-4xl">{title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted-foreground">
+        Connect AI assistants to the software and data your team already uses.
+        Work directly with senior software engineer Andrew Riefenstahl to
+        design and ship an integration around a real task.
+      </p>
+      <div class="mt-8">
+        <Button variant="primary" href={mailto("AI agent integration inquiry")}>
+          Discuss an integration
+        </Button>
+      </div>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+    <h2 class="text-2xl font-semibold tracking-tight">What an engagement can cover</h2>
+    <div class="mt-7 grid gap-5 md:grid-cols-3">
+      {scope.map(({ title, body }) => (
+        <div class="rounded-2xl border border-border bg-card p-6">
+          <h3 class="font-semibold">{title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="border-t border-border bg-muted/40">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+      <h2 class="text-2xl font-semibold tracking-tight">Relevant engineering work</h2>
+      <ul class="mt-5 max-w-2xl space-y-4 text-muted-foreground">
+        <li>
+          <a class="font-medium text-accent-text hover:underline" href="/work/#flockx">Fetch.ai / Flockx</a>
+          is where Andrew built LangGraph workflows with retrieval, persistent memory, and streaming on a multi-tenant backend.
+        </li>
+        <li>
+          <a class="font-medium text-accent-text hover:underline" href={`${founder.url}/work/read-only-mcp-servers/`}>Read-only MCP servers</a>
+          for PostgreSQL, MySQL, and Mezmo show how query and retrieval limits work in practice.
+        </li>
+        <li>
+          <a class="font-medium text-accent-text hover:underline" href="https://github.com/riefer02/railgate">Railgate</a>
+          is an open-source Rust reference implementation for scoped tool access and a durable runtime with approvals tied to individual actions.
+        </li>
+      </ul>
+    </div>
+  </section>
+</Layout>

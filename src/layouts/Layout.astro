@@ -7,7 +7,7 @@ import Analytics from "@/components/Analytics.astro";
 import { ClientRouter } from "astro:transitions";
 import { Image } from "astro:assets";
 import logoMark from "@/assets/logo-mark.png";
-import { nav, site, founder } from "@/lib/site";
+import { nav, site, founder, organizationId, servicesCatalogId } from "@/lib/site";
 
 interface Props {
   title?: string;
@@ -38,21 +38,26 @@ const isActive = (href: string) => {
 
 const organizationStructuredData = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${site.url}/#organization`,
-  name: site.legalName,
-  url: site.url,
+  "@type": "Organization",
+  "@id": organizationId,
+  legalName: site.legalName,
+  name: site.name,
+  url: `${site.url}/`,
   description: site.description,
   email: site.email,
-  image: socialImage,
+  logo: new URL("/web-app-manifest-512x512.png", siteUrl).href,
+  image: new URL(site.ogImage, siteUrl).href,
+  areaServed: { "@type": "Country", name: site.location },
   founder: {
     "@type": "Person",
+    "@id": `${founder.url}/#person`,
     name: founder.name,
     jobTitle: founder.role,
-    url: founder.url,
+    url: `${founder.url}/`,
     sameAs: [founder.linkedin, founder.github, founder.twitter],
   },
-  sameAs: [founder.linkedin, founder.github],
+  sameAs: [site.linkedin],
+  hasOfferCatalog: { "@id": servicesCatalogId },
   knowsAbout: [
     "Software engineering",
     "Full-stack development",
@@ -68,13 +73,15 @@ const organizationStructuredData = {
 const websiteStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${site.url}/#website`,
   name: site.name,
-  url: site.url,
+  url: `${site.url}/`,
+  publisher: { "@id": organizationId },
 };
 
 const structuredDataItems = [
   organizationStructuredData,
-  websiteStructuredData,
+  ...(currentPath === "/" ? [websiteStructuredData] : []),
   ...(structuredData
     ? Array.isArray(structuredData)
       ? structuredData
@@ -122,7 +129,7 @@ const structuredDataItems = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={founder.name} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:title" content={title} />
@@ -144,7 +151,7 @@ const structuredDataItems = [
     <script
       is:inline
       type="application/ld+json"
-      set:html={JSON.stringify(structuredDataItems)}
+      set:html={JSON.stringify(structuredDataItems).replace(/</g, "\\u003c")}
     />
 
     <ClientRouter />

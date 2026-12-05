@@ -8,7 +8,7 @@ import TechStack from "@/components/TechStack.astro";
 import ContactSection from "@/components/ContactSection.astro";
 import { capabilities } from "@/lib/capabilities";
 import { featuredProjects } from "@/lib/projects";
-import { site, founder, mailto } from "@/lib/site";
+import { aiAgentServicePath, site, founder } from "@/lib/site";
 
 const approach = [
   {
@@ -57,7 +57,7 @@ const approach = [
         <h1
           class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
         >
-          Software engineering for modern products and systems.
+          Software engineering consulting for product teams
         </h1>
         <p class="mt-6 text-lg text-muted-foreground">
           Rief Productions is an independent software engineering consultancy
@@ -65,20 +65,20 @@ const approach = [
             class="text-accent-text hover:text-accent-text/80 starwind-transition-colors"
             href={founder.url}
             target="_blank"
-            rel="me noopener">{founder.name}</a>. We design and build full-stack
-          applications, backend systems and APIs, AI-enabled workflows,
-          automation, and the cloud infrastructure that runs them.
+            rel="noopener">{founder.name}</a>. Work directly with Andrew to
+          build full-stack products, modernize backend systems, or connect AI
+          assistants to the tools and data your team already uses.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <Button
             variant="primary"
             size="lg"
-            href={mailto("Software engineering inquiry")}
+            href="/#contact"
           >
             Discuss a project
           </Button>
-          <Button variant="outline" size="lg" href="/work/">
-            View selected work
+          <Button variant="outline" size="lg" href="/services/">
+            Explore services
           </Button>
         </div>
         <p class="mt-6 text-sm text-muted-foreground">{site.availability}</p>
@@ -104,6 +104,9 @@ const approach = [
         ))
       }
     </div>
+    <a class="mt-6 inline-block font-medium text-accent-text hover:underline" href={aiAgentServicePath}>
+      Explore AI agent and MCP integration
+    </a>
   </section>
 
   <!-- Selected work -->
@@ -112,7 +115,7 @@ const approach = [
       <div class="flex flex-wrap items-end justify-between gap-6">
         <SectionHeader
           eyebrow="Selected work"
-          title="Systems we have shipped"
+          title="Engineering work by Andrew Riefenstahl"
           description="A sample of production platforms, backend systems, and open-source tooling."
         />
         <Button variant="outline" href="/work/">All engineering work</Button>

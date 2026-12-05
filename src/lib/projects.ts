@@ -1,3 +1,5 @@
+import { founder } from "@/lib/site";
+
 export interface Project {
   slug: string;
   name: string;
@@ -24,15 +26,14 @@ export const projects: Project[] = [
     slug: "flockx",
     name: "Fetch.ai / Flockx",
     subtitle: "AI agent workflow platform",
-    year: "2022–present",
-    url: "https://agents.flockx.io",
+    year: "2022–2026",
     featured: true,
     summary:
-      "LangGraph agent orchestration and RAG-powered chat over WebSocket on an AI agent platform.",
+      "Andrew built a multi-tenant backend for two client teams and the LangGraph agent workflows that ran on it.",
     problem:
       "The platform needed conversational agents that could reason over a knowledge base in real time, along with the API, auth, and data plumbing to support them.",
     approach:
-      "Architected LangGraph-based agent orchestration with RAG-powered chat over WebSocket. Built API routes, authentication systems, and data transformation pipelines, then worked on performance optimization, database migrations, and search.",
+      "As Senior Software Engineer at Fetch.ai / Flockx, Andrew built the FastAPI backend, used Redis Streams for events, and generated TypeScript SDKs in a Turborepo workspace. He built LangGraph orchestration with retrieval-augmented generation, persistent memory, and WebSocket streaming.",
     systems: [
       "LangGraph / LangChain",
       "Next.js",
@@ -44,7 +45,7 @@ export const projects: Project[] = [
       "Auth0",
     ],
     outcome:
-      "Agent orchestration, streaming chat, and third-party integrations shipped into an ongoing production product.",
+      "Web and mobile apps used a shared backend contract. The platform served two client teams and supported natural-language queries through streaming chat.",
     tags: ["AI agents", "RAG", "Backend", "APIs", "AWS"],
   },
   {
@@ -138,17 +139,17 @@ export const projects: Project[] = [
     name: "MCP Server Suite",
     subtitle: "Open-source AI tooling",
     year: "2025–present",
-    url: "https://github.com/riefer02",
+    url: `${founder.url}/work/read-only-mcp-servers/`,
     featured: true,
     summary:
       "Safety-first MCP servers giving AI assistants governed, read-only access to real systems.",
     problem:
       "AI assistants need access to real data and systems without becoming a security or cost liability.",
     approach:
-      "Built safety-first MCP servers for PostgreSQL, MySQL, and Mezmo log retrieval with read-only, quota-conscious, auditable access, plus work on Godot tooling for AI-assisted game development.",
+      "Built read-only database tools for PostgreSQL and MySQL, with query timeouts and result limits, and a Mezmo log reader with bounded retrieval defaults.",
     systems: ["MCP", "Python", "TypeScript", "PostgreSQL", "MySQL", "Docker"],
     outcome:
-      "Open-source tools designed to be auditable and hard to misuse, published on GitHub.",
+      "The source code and design notes show how database permissions and retrieval limits define what assistants can access and how much they can fetch.",
     tags: ["AI tooling", "MCP", "Databases", "Security", "Open source"],
   },
   {
