@@ -6,7 +6,7 @@ import CapabilityCard from "@/components/CapabilityCard.astro";
 import TechStack from "@/components/TechStack.astro";
 import ContactSection from "@/components/ContactSection.astro";
 import { capabilities } from "@/lib/capabilities";
-import { mailto } from "@/lib/site";
+import { aiAgentServicePath, mailto, organizationId, servicesCatalogId, site } from "@/lib/site";
 
 const engagements = [
   {
@@ -53,6 +53,7 @@ const process = [
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "OfferCatalog",
+  "@id": servicesCatalogId,
   name: "Software engineering services",
   itemListElement: capabilities.map((capability) => ({
     "@type": "Offer",
@@ -60,13 +61,17 @@ const structuredData = {
       "@type": "Service",
       name: capability.title,
       description: capability.summary,
+      provider: { "@id": organizationId },
+      ...(capability.id === "ai-automation"
+        ? { url: new URL(aiAgentServicePath, site.url).href }
+        : {}),
     },
   })),
 };
 ---
 
 <Layout
-  title="Services | Software Engineering & Technology Consulting"
+  title="Software Engineering Consulting Services | Rief Productions"
   description="Software engineering services: full-stack application development, backend and API systems, AI and automation, architecture, migrations, and consulting."
   structuredData={structuredData}
 >
@@ -104,6 +109,9 @@ const structuredData = {
         ))
       }
     </div>
+    <a class="mt-6 inline-block font-medium text-accent-text hover:underline" href={aiAgentServicePath}>
+      Explore AI agent and MCP integration
+    </a>
   </section>
 
   <section class="border-t border-border bg-muted/40">

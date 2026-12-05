@@ -2,9 +2,10 @@ export const site = {
   name: "Rief Productions",
   legalName: "Rief Productions LLC",
   url: "https://riefproductions.com",
-  title: "Rief Productions | Software Engineering & Technology Consulting",
+  title: "Rief Productions | Independent Software Engineering Consulting",
   description:
-    "Senior software engineering and technology consulting for full-stack applications, backend systems, APIs, AI workflows, automation, and scalable architecture.",
+    "Independent software engineering consulting for U.S. teams. Work with Andrew Riefenstahl on full-stack applications, backend platforms, and AI agent integrations.",
+  linkedin: "https://www.linkedin.com/company/rief-productions-llc/",
   ogImage: "/og-image.png",
   // GA4 measurement ID. Public by design (it ships in the page source), so no
   // env var is required. Override with PUBLIC_GA_ID if ever needed.
@@ -13,6 +14,10 @@ export const site = {
   location: "United States",
   availability: "Available for contract and consulting engagements.",
 } as const;
+
+export const organizationId = `${site.url}/#organization`;
+export const servicesCatalogId = `${site.url}/services/#services`;
+export const aiAgentServicePath = "/services/ai-agent-integration/";
 
 export const founder = {
   name: "Andrew Riefenstahl",
