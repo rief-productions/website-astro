@@ -1,2 +1,6 @@
 /studio/  /services/  301
 /studio  /services/  301
+
+# Legacy sitemap path still submitted in Search Console since 2013.
+# Point it at the generated sitemap index so it resolves instead of 404ing.
+/sitemap.xml  /sitemap-index.xml  301
