@@ -99,11 +99,11 @@ export const projects: Project[] = [
     url: "https://propane.com",
     featured: true,
     summary:
-      "Enterprise web property with Okta 2FA, Algolia search, HubSpot CRM, and an automated release pipeline.",
+      "Enterprise web property for the Propane Education & Research Council, with Okta 2FA, Algolia search, HubSpot CRM, and an automated release pipeline.",
     problem:
       "An enterprise marketing site needed secure authentication, fast search, CRM integration, and a dependable release process.",
     approach:
-      "Built advanced WordPress customizations and stateful web applications, implemented CI, added OAuth/Okta two-factor authentication, integrated Algolia search and HubSpot CRM, and optimized React components.",
+      "Delivered at White Lion Interactive. Built advanced WordPress customizations and stateful web applications, implemented CI, added OAuth/Okta two-factor authentication, integrated Algolia search and HubSpot CRM, and optimized React components.",
     systems: [
       "WordPress",
       "React",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       "HubSpot",
     ],
     outcome:
-      "An enterprise web property with secure sign-in, integrated search and CRM, and an automated release pipeline.",
+      "An enterprise web property for the Propane Education & Research Council with secure sign-in, integrated search and CRM, and an automated release pipeline.",
     tags: ["Enterprise", "Auth", "Search", "CI/CD", "Integrations"],
   },
   {
@@ -131,7 +131,7 @@ export const projects: Project[] = [
       "Migrated the Gatsby frontend to Astro, kept content in Strapi CMS on AWS EC2 with Node.js, and maintained Stripe-backed ticketing.",
     systems: ["Astro", "Strapi CMS", "AWS EC2", "Node.js", "Stripe"],
     outcome:
-      "Stripe ticketing supporting more than $130,000 in annual ticket sales, on a faster and easier-to-maintain frontend.",
+      "Stripe ticketing that has peaked at roughly $140,000 in annual ticket sales, on a faster and easier-to-maintain frontend.",
     tags: ["Payments", "Migration", "Performance", "CMS"],
   },
   {
