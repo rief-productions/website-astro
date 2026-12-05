@@ -118,7 +118,7 @@ export const projects: Project[] = [
   },
   {
     slug: "abowlofred",
-    name: "ABowlofRed.com",
+    name: "A Bowl of Red",
     subtitle: "Nonprofit charity platform",
     year: "2021–present",
     url: "https://abowlofred.com",
