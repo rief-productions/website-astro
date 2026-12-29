@@ -1,0 +1,10 @@
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
+overrides:
+  'svgo@4.1.0>css-select': 7.0.0
+  css-what: 8.1.0
+minimumReleaseAgeExclude:
+  - '@astrojs/runtime@0.1.6'
+  - '@astrojs/vite-plugin-astro@0.1.9'
+  - astro@7.5.4
