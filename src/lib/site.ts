@@ -31,6 +31,7 @@ export const founder = {
 export const nav = [
   { label: "Work", href: "/work/" },
   { label: "Services", href: "/services/" },
+  { label: "Durable Agent", href: "/durable-agent/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/#contact" },
 ] as const;
